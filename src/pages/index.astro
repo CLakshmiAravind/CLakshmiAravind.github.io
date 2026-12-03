@@ -1,0 +1,396 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE, EXPERIENCE, SKILLS } from '../data/profile';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  Rss,
+  Terminal,
+} from 'lucide-astro';
+
+const avatarFile = PROFILE.avatarPath.replace(/^\//, '');
+const hasAvatar = fs.existsSync(path.join(process.cwd(), 'public', avatarFile));
+const hasResume = fs.existsSync(path.join(process.cwd(), 'public', 'resume.pdf'));
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="hero-glow border-b border-line/60">
+    <div class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <div class="flex flex-col-reverse items-start justify-between gap-8 sm:flex-row sm:items-center">
+        <div class="max-w-2xl space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            {PROFILE.availability}
+          </div>
+
+          <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            {PROFILE.name}
+          </h1>
+
+          <p class="font-mono text-base font-medium text-accent sm:text-lg">
+            {PROFILE.title}
+          </p>
+
+          <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+            {PROFILE.tagline}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-zinc-950 transition hover:opacity-90"
+            >
+              View Projects
+              <ArrowRight class="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+            >
+              Get in Touch
+            </a>
+            {
+              hasResume && (
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink"
+                >
+                  <FileText class="h-4 w-4" />
+                  Resume
+                </a>
+              )
+            }
+          </div>
+        </div>
+
+        <!-- Profile Photo Slot with Monogram Fallback -->
+        <div class="shrink-0">
+          {
+            hasAvatar ? (
+              <img
+                src={PROFILE.avatarPath}
+                alt={PROFILE.name}
+                class="h-28 w-28 rounded-full border-2 border-accent/40 object-cover shadow-lg sm:h-36 sm:w-36"
+              />
+            ) : (
+              <div
+                aria-label={`${PROFILE.name} monogram`}
+                class="flex h-28 w-28 items-center justify-center rounded-full border-2 border-accent/40 bg-gradient-to-br from-accent/20 via-surface to-accent-secondary/20 font-mono text-3xl font-bold tracking-tight text-ink shadow-lg sm:h-36 sm:w-36 sm:text-4xl"
+              >
+                {PROFILE.initials}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section id="projects" class="mx-auto max-w-5xl px-6 py-16">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          Selected Work
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          AI &amp; GenAI Projects
+        </h2>
+      </div>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition hover:text-accent"
+      >
+        All projects <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        projects.map((project) => (
+          <article class="group flex flex-col justify-between rounded-xl border border-line bg-surface p-6 transition hover:border-accent/50">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-elevated text-accent">
+                  <Terminal class="h-4 w-4" />
+                </span>
+                <a
+                  href={project.data.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.data.title} GitHub repository`}
+                  class="inline-flex items-center gap-1 rounded-md border border-line px-2.5 py-1 font-mono text-xs text-ink-muted transition hover:border-accent/50 hover:text-ink"
+                >
+                  <Github class="h-3.5 w-3.5" />
+                  Code
+                </a>
+              </div>
+
+              <h3 class="text-lg font-semibold text-ink transition group-hover:text-accent">
+                <a href={`/projects/${project.slug}`}>{project.data.title}</a>
+              </h3>
+
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                {project.data.summary}
+              </p>
+
+              {project.data.metrics.length > 0 && (
+                <ul class="mt-4 space-y-1.5 border-t border-line/70 pt-3">
+                  {project.data.metrics.map((metric) => (
+                    <li class="flex items-center gap-2 font-mono text-xs text-accent">
+                      <span class="h-1 w-1 rounded-full bg-accent"></span>
+                      {metric}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                {project.data.techStack.slice(0, 4).map((tech) => (
+                  <span class="rounded-md bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={`/projects/${project.slug}`}
+                class="inline-flex items-center gap-1 text-xs font-medium text-ink transition hover:text-accent"
+              >
+                Read architecture &amp; evals
+                <ArrowUpRight class="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="experience" class="border-t border-line/60 bg-surface/30">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          Career
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Work Experience
+        </h2>
+      </div>
+
+      <div class="space-y-8 border-l border-line pl-6">
+        {
+          EXPERIENCE.map((item) => (
+            <div class="relative">
+              <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-canvas"></span>
+
+              <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <h3 class="text-lg font-semibold text-ink">{item.role}</h3>
+                <span class="font-mono text-xs text-ink-muted">
+                  {item.period}
+                </span>
+              </div>
+
+              <p class="text-sm font-medium text-accent">
+                {item.company} · <span class="text-ink-muted">{item.location}</span>
+              </p>
+
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                {item.summary}
+              </p>
+
+              <ul class="mt-3 space-y-1.5 text-sm text-ink-muted">
+                {item.highlights.map((bullet) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent/80"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span class="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Matrix -->
+  <section id="skills" class="border-t border-line/60">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          Capabilities
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Technical Stack
+        </h2>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SKILLS.map((group) => (
+            <div class="rounded-xl border border-line bg-surface p-5">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                {group.category}
+              </h3>
+              <ul class="mt-3 space-y-2 text-sm text-ink-muted">
+                {group.items.map((skill) => (
+                  <li class="flex items-center gap-2">
+                    <span class="h-1 w-1 rounded-full bg-ink-muted/60"></span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section id="blog" class="border-t border-line/60 bg-surface/30">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-accent">
+            Writing
+          </p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Technical Blog
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a
+            href="/rss.xml"
+            class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition hover:text-accent"
+          >
+            <Rss class="h-3.5 w-3.5" />
+            RSS
+          </a>
+          <a
+            href="/blog"
+            class="inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition hover:text-accent"
+          >
+            All posts <ArrowRight class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          posts.map((post) => (
+            <a
+              href={`/blog/${post.slug}`}
+              class="group rounded-xl border border-line bg-surface p-6 transition hover:border-accent/50"
+            >
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="font-mono text-xs text-ink-muted"
+              >
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </time>
+              <h3 class="mt-2 text-lg font-semibold text-ink transition group-hover:text-accent">
+                {post.data.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                {post.data.description}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded-md bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="border-t border-line/60">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <div class="rounded-2xl border border-line bg-surface p-8 sm:p-10">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-xl">
+            <p class="font-mono text-xs uppercase tracking-wider text-accent">
+              Contact
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Let's build reliable AI systems.
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Interested in collaborating on GenAI engineering, RAG architectures, agent workflows, or LLM fine-tuning? Reach out directly.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-zinc-950 transition hover:opacity-90"
+            >
+              <Mail class="h-4 w-4" />
+              {PROFILE.email}
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-elevated px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+            >
+              <Linkedin class="h-4 w-4" />
+              LinkedIn
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-elevated px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+            >
+              <Github class="h-4 w-4" />
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

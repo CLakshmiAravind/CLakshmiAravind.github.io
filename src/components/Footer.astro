@@ -1,0 +1,47 @@
+---
+import { Github, Linkedin, Mail, Rss } from 'lucide-astro';
+import { PROFILE } from '../data/profile';
+---
+
+<footer class="border-t border-line/70 bg-surface/40">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-ink-muted sm:flex-row">
+    <p class="font-mono text-xs">
+      © {new Date().getFullYear()} {PROFILE.name} · Built with Astro
+    </p>
+
+    <div class="flex items-center gap-4">
+      <a
+        href={`mailto:${PROFILE.email}`}
+        aria-label="Email"
+        class="transition hover:text-accent"
+      >
+        <Mail class="h-4 w-4" />
+      </a>
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        class="transition hover:text-accent"
+      >
+        <Github class="h-4 w-4" />
+      </a>
+      <a
+        href={PROFILE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        class="transition hover:text-accent"
+      >
+        <Linkedin class="h-4 w-4" />
+      </a>
+      <a
+        href="/rss.xml"
+        aria-label="RSS Feed"
+        class="transition hover:text-accent"
+      >
+        <Rss class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</footer>

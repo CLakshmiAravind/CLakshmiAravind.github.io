@@ -1,0 +1,151 @@
+%-------------------------
+% ATS-Friendly 1-Page Resume (LaTeX)
+% Compiles cleanly with pdflatex (Overleaf & GitHub Actions xu-cheng/latex-action)
+%-------------------------
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage[left=0.55in,right=0.55in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\definecolor{accent}{RGB}{15, 23, 42}
+\definecolor{muted}{RGB}{71, 85, 105}
+
+% Section formatting (single-column, ATS-safe)
+\titleformat{\section}
+  {\vspace{-4pt}\bfseries\normalsize\uppercase\color{accent}}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule\vspace{-4pt}]
+
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Tight bullet lists
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}
+  \textbf{#1} \hfill \textcolor{muted}{#2} \\
+  \textit{#3} \hfill \textit{\textcolor{muted}{#4}}
+  \vspace{2pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{2pt}
+  \textbf{#1} \hfill \textcolor{muted}{#2}
+  \vspace{1pt}
+}
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{Lakshmi Aravind}} \\[4pt]
+  \small
+  Bengaluru, India
+  \;\textbar{}\;
+  \href{mailto:claravind2@gmail.com}{claravind2@gmail.com}
+  \;\textbar{}\;
+  \href{https://CLakshmiAravind.github.io}{CLakshmiAravind.github.io}
+  \;\textbar{}\;
+  \href{https://github.com/CLakshmiAravind}{github.com/CLakshmiAravind}
+  \;\textbar{}\;
+  \href{https://www.linkedin.com/in/claravind}{linkedin.com/in/claravind}
+  % Uncomment below for private job applications:
+  % \;\textbar{}\; +91-XXXXXXXXXX
+\end{center}
+\vspace{-6pt}
+
+%---------- SUMMARY ----------
+\section{Summary}
+Lead Software Engineer with production experience in Python backend systems, FastAPI services, Polars ETL pipelines, and enterprise workflow automation. Actively building and evaluating end-to-end AI \& GenAI systems—including Hybrid RAG (Qdrant + BM25 + RRF), stateful Human-in-the-Loop (HITL) agents, and 4-bit QLoRA fine-tuned models.
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+
+\resumeSubheading
+  {Lead Software Engineer}{Feb 2026 -- Present}
+  {PyBots LLC}{Remote}
+\begin{itemize}
+  \item \textbf{Team Leadership \& Open-Source Migration:} Leading a team of 3 developers to migrate legacy enterprise workflows from UiPath to an open-source Python ecosystem, improving maintainability and eliminating licensing overhead.
+  \item \textbf{Full-Stack Portal Development:} Architecting and building a client-facing commission reconciliation dashboard using TanStack Start, SQLite, and Cloudflare.
+  \item \textbf{High-Performance Data Engineering:} Designed scalable data-cleaning and ETL pipelines with Python Polars (LazyFrames) to process complex reconciliation datasets efficiently.
+  \item \textbf{AI \& RAG Integration:} Spearheading an AI-powered chatbot built on a Retrieval-Augmented Generation (RAG) architecture to enhance user workflows and data querying.
+\end{itemize}
+
+\resumeSubheading
+  {Robotic Process Automation Developer}{Apr 2023 -- Jan 2026}
+  {PyBots LLC}{Remote}
+\begin{itemize}
+  \item \textbf{Framework \& Backend Architecture:} Migrated enterprise automation workflows from UiPath RE-Framework to scalable async Python services, integrating MSAL for secure authentication and notifications.
+  \item \textbf{Core API \& Database Development:} Built FastAPI backend services to manage execution queues, handle bot registrations, and stream real-time execution logs into PostgreSQL/SQLite.
+  \item \textbf{Desktop Assistant Application:} Developed a native Windows desktop application using CustomTkinter for registering, scheduling, triggering, and monitoring bot lifecycles in real time.
+  \item \textbf{API \& Workflow Automation:} Engineered automated document-retrieval solutions via REST APIs and delivered custom automation bots tailored to client operational requirements.
+\end{itemize}
+
+\resumeSubheading
+  {Software Engineering Intern}{Jan 2023 -- Mar 2023}
+  {PyBots LLC}{Remote}
+\begin{itemize}
+  \item Automated daily operational workflows—including web form submissions and scheduled portal file downloads—using Playwright (Python) and UiPath, converting into a full-time role.
+  \item Built backend microservices with FastAPI and containerized applications using Docker.
+\end{itemize}
+
+%---------- PROJECTS ----------
+\section{AI \& GenAI Projects}
+
+\resumeProjectHeading
+  {\textbf{Hybrid RAG Assistant with Automated Evals} \;|\; \emph{Python, FastAPI, Qdrant, BM25, Pydantic}}
+  {\href{https://github.com/CLakshmiAravind/hybrid_rag_assistant}{github.com/CLakshmiAravind/hybrid\_rag\_assistant}}
+\begin{itemize}
+  \item Built a Hybrid RAG pipeline from scratch combining Qdrant dense vectors, BM25 lexical search, and Reciprocal Rank Fusion (RRF), achieving \textbf{100\% Hit@1} and \textbf{1.0000 MRR} across 17 ground-truth evaluation queries.
+  \item Enforced Pydantic structured citations (\texttt{chunk\_id}, \texttt{is\_grounded}) and an async FastAPI backend (\texttt{asyncio.to\_thread}) to prevent hallucinations and keep PDF/embedding tasks non-blocking.
+\end{itemize}
+
+\resumeProjectHeading
+  {\textbf{Autonomous Log \& Incident Triage Agent} \;|\; \emph{Python, Stateful FSM, SQLite, FastAPI, SSE}}
+  {\href{https://github.com/CLakshmiAravind/incident_triage_agent}{github.com/CLakshmiAravind/incident\_triage\_agent}}
+\begin{itemize}
+  \item Engineered a pure-Python finite-state machine agent that investigates alerts across logs, deploys, and runbooks, persisting state in SQLite and pausing for Human-in-the-Loop (HITL) approval before mutating actions.
+  \item Implemented live Server-Sent Events (SSE) streaming, exponential backoff, \texttt{max\_steps} guardrails, and deterministic offline \texttt{pytest} suites.
+\end{itemize}
+
+\resumeProjectHeading
+  {\textbf{QLoRA Fine-Tuned JSON API Extractor} \;|\; \emph{Qwen2.5-3B, QLoRA, Unsloth, Pydantic, GGUF}}
+  {\href{https://github.com/CLakshmiAravind/qlora_finetune_json_api}{github.com/CLakshmiAravind/qlora\_finetune\_json\_api}}
+\begin{itemize}
+  \item Fine-tuned \texttt{Qwen2.5-3B-Instruct} with 4-bit QLoRA (\texttt{r=16}, 3 epochs) on a T4 GPU to convert natural-language DevOps requests into strict Pydantic discriminated-union JSON payloads across 4 actions.
+  \item Built a 240/32/48 train/val/test pipeline, benchmarked against prompted baselines, and exported \texttt{q4\_k\_m} GGUF weights for local Ollama serving.
+\end{itemize}
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0pt, label={}]
+  \item \textbf{AI, RAG \& LLM Systems:} Retrieval-Augmented Generation (RAG), Hybrid Search (Qdrant, BM25, RRF), Stateful AI Agents (FSM, HITL), QLoRA / LoRA (Unsloth), Pydantic Structured Outputs, Retrieval Evals (Hit@K, MRR)
+  \item \textbf{Backend \& Full-Stack:} Python (AsyncIO), FastAPI, SSE Streaming, TanStack Start, MSAL, CustomTkinter, REST APIs
+  \item \textbf{Data \& Automation:} Polars (LazyFrames), ETL Pipelines, Playwright (Python), RPA \& UiPath Migration
+  \item \textbf{Databases \& Infrastructure:} SQLite, PostgreSQL, Cloudflare, Docker, Linux, GitHub Actions CI/CD, Pytest
+\end{itemize}
+
+%---------- EDUCATION ----------
+\section{Education}
+
+\resumeSubheading
+  {RGUKT Nuzvid}{Aug 2019 -- May 2023}
+  {Bachelor of Technology in Computer Science}{Grade: 8.7}
+
+\resumeSubheading
+  {RGUKT Nuzvid}{Aug 2017 -- Jun 2019}
+  {Pre-University Course (PUC), MBiPC}{Grade: 8.5}
+
+\end{document}

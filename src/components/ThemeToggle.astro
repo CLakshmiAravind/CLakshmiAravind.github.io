@@ -1,0 +1,27 @@
+---
+import { Sun, Moon } from 'lucide-astro';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle color theme"
+  class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface/80 text-ink-muted transition hover:border-accent/50 hover:text-ink"
+>
+  <Sun class="hidden h-4 w-4 dark:block" />
+  <Moon class="block h-4 w-4 dark:hidden" />
+</button>
+
+<script>
+  function setupThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  }
+
+  setupThemeToggle();
+  document.addEventListener('astro:after-swap', setupThemeToggle);
+</script>

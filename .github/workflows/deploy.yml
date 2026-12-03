@@ -17,17 +17,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX resume to PDF
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: resume.tex
-          working_directory: resume
-
-      - name: Copy compiled resume to public/
-        run: |
-          mkdir -p public
-          cp resume/resume.pdf public/resume.pdf
-
       - name: Install, build, and upload site
         uses: withastro/action@v3
         # Defaults to `npm ci` + `npm run build` and uploads `dist/`

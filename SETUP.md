@@ -17,7 +17,7 @@ npm run build    # Type-checks + builds static site to dist/
 - **Write a Blog Post:** Create a `.md` file in `src/content/blog/` (it automatically appears on `/blog` and `/rss.xml`).
 - **Add Profile Photo & Resume:**
   - Place your headshot at `public/mypic.jpeg` (or update `avatarPath` in `src/data/profile.ts`).
-  - **Resume (LaTeX → Auto PDF):** Edit `resume/resume.tex` (locally or in Overleaf). On every push to `main`, GitHub Actions automatically compiles `resume/resume.tex` into `public/resume.pdf` and publishes it at `/resume.pdf`.
+  - Place or replace your CV at `public/resume.pdf` (served at `/resume.pdf` and linked from the Hero section).
 - **Change Theme Colors:** Edit the CSS variables at the top of `src/styles/global.css`.
 
 ## Deploy to GitHub Pages
